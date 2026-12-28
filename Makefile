@@ -5,11 +5,11 @@ CXXFLAGS := -std=c++23 -O3 -mcpu=native -fno-exceptions -fno-rtti -flto
 
 all: top5/s88 top5/fast top5/replicate
 
-top5/s88: top5/s88.cpp
+top5/s88: top5/s88.cpp include/sandergi88.hpp
 	$(CXX) $(CXXFLAGS) -nostdlib++ -Wl,-dead_strip -o $@ $<
 	strip -x $@
 
-top5/fast: top5/fast.cpp
+top5/fast: top5/fast.cpp include/sandergi88.hpp include/sandergi126.hpp
 	$(CXX) $(CXXFLAGS) -nostdlib++ -Wl,-dead_strip -o $@ $<
 	strip -x $@
 
@@ -25,6 +25,9 @@ data:
 test: all
 	./top5/s88 --threads=1 --verify=top5/s88_golden.pred
 	./top5/s88 --threads=11 --verify=top5/s88_golden.pred
+	$(CXX) -std=c++23 -O3 -DMNIST_FORCE_SCALAR -fno-exceptions -fno-rtti -nostdlib++ -o top5/s88_scalar top5/s88.cpp
+	./top5/s88_scalar --threads=1 --verify=top5/s88_golden.pred
+	rm -f top5/s88_scalar
 	./top5/replicate
 	shasum -a 256 top5/*.jelly
 

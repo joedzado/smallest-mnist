@@ -33,6 +33,20 @@ Measured on Apple M3 Pro (11 cores: 5P + 6E) over all 10,000 MNIST test images, 
 | 4 | **SolsticeEm73365** | 128 B | 9,718 (97.18%) | 1.27 ms (**68x**) | — |
 | 5 | **_Wolfino** | 128 B | 9,666 (96.66%) | 1.40 ms (**58x**) | — |
 
+## Embed / Microcontroller Usage
+
+[`include/sandergi88.hpp`](include/sandergi88.hpp) (95.23%) and [`include/sandergi126.hpp`](include/sandergi126.hpp) (97.21%) are standalone freestanding single-header libraries with pre-baked `constexpr` weights and sine basis tables — zero heap, zero OS/POSIX, zero `libm`, zero `libc++`, 0 bytes static RAM (`__DATA`), and ~5 KB flash (`#1`) / ~12 KB combined (`#1` + `#3`).
+
+```cpp
+#include "include/sandergi88.hpp"
+
+int classify(const uint8_t img_28x28[784]) {
+    return mnist::s88::predict(img_28x28); // returns 0..9
+}
+```
+
+ARM64 NEON + FP16 is selected automatically when available; Cortex-M, ESP32, RISC-V, and x86 fall back to the portable scalar path (define `MNIST_FORCE_SCALAR` to force scalar). [`top5/s88.cpp`](top5/s88.cpp) and [`top5/fast.cpp`](top5/fast.cpp) are thin CLI/benchmark wrappers around these headers.
+
 ## Quick Start
 
 ```sh
