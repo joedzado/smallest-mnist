@@ -8,5 +8,8 @@ ke_vgeniy_96b.mp4
 # Build outputs
 top5/replicate
 top5/fast
+top5/s88
 *.o
 .DS_Store
+.perf/
+perf.toml
