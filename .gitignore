@@ -1,0 +1,11 @@
+# External clones & downloaded datasets
+MNIST-Golf/
+jellylanguage/
+mnist-byte-golf-bench/
+mnist-data/
+ke_vgeniy_96b.mp4
+
+# Build outputs
+top5/replicate
+*.o
+.DS_Store
