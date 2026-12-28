@@ -8,8 +8,8 @@ Drop-in, zero-dependency C++ headers that run the world's smallest MNIST digit c
 
 Copy either header into your project — no `libm`, no `libc++`, no heap, no OS required:
 
-- [`include/sandergi88.hpp`](include/sandergi88.hpp) — **95.23%** accuracy · ~5 KB flash · 0 B static RAM
-- [`include/sandergi126.hpp`](include/sandergi126.hpp) — **97.21%** accuracy · ~7 KB flash · 0 B static RAM
+- [`include/sandergi88.hpp`](include/sandergi88.hpp) — **95.23%** accuracy · **297x faster** (53x on 1 core) · ~5 KB flash · 0 B static RAM
+- [`include/sandergi126.hpp`](include/sandergi126.hpp) — **97.21%** accuracy · **158x faster** (25x on 1 core) · ~7 KB flash · 0 B static RAM
 
 ```cpp
 #include "sandergi88.hpp"
