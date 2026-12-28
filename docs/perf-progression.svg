@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" width="820" height="390" role="img" aria-label="Speedup progression for #1 SanderGi 88B">
+  <style>
+    .bg { fill: #FAFAF9; }
+    .border { fill: none; stroke: #E5E5E5; stroke-width: 1; }
+    .rule { stroke: #E5E5E5; stroke-width: 1; }
+    .grid { stroke: #EFEFED; stroke-width: 1; }
+    .eyebrow { font: 600 9.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #737373; letter-spacing: 1.4px; }
+    .title { font: 600 17px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111111; letter-spacing: -0.2px; }
+    .sub { font: 400 11px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #737373; }
+    .lbl { font: 500 11.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #262626; }
+    .lbl-muted { font: 400 11.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #737373; }
+    .lbl-bold { font: 600 11.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111111; }
+    .val { font: 500 11px/1 "SF Mono", ui-monospace, Menlo, Consolas, monospace; fill: #525252; }
+    .val-bold { font: 700 11.5px/1 "SF Mono", ui-monospace, Menlo, Consolas, monospace; fill: #111111; }
+    .tick { font: 400 9.5px/1 "SF Mono", ui-monospace, Menlo, Consolas, monospace; fill: #A3A3A3; }
+    .kpi-v { font: 600 18px/1 "SF Mono", ui-monospace, Menlo, Consolas, monospace; fill: #111111; letter-spacing: -0.4px; }
+    .kpi-l { font: 500 9.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #737373; letter-spacing: 0.6px; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="819" height="389" rx="4"/>
+  <rect class="border" x="0.5" y="0.5" width="819" height="389" rx="4"/>
+
+  <!-- Header -->
+  <text class="eyebrow" x="36" y="34">SPEEDUP PROGRESSION · #1 SANDERGI 88B</text>
+  <text class="title" x="36" y="57">94.0 ms to 0.317 ms for 10,000 MNIST Images</text>
+  <text class="sub" x="36" y="75">Apple M3 Pro (11 cores) · Multiplier vs original baseline C++ replication · 10,000/10,000 exact parity</text>
+
+  <line class="rule" x1="36" y1="90" x2="784" y2="90"/>
+
+  <!-- Plot area: x=228..668 (width=440, scale 0..300x => 1.4667 px/x) -->
+  <line class="grid" x1="228" y1="106" x2="228" y2="286"/>
+  <line class="grid" x1="374.7" y1="106" x2="374.7" y2="286"/>
+  <line class="grid" x1="521.3" y1="106" x2="521.3" y2="286"/>
+  <line class="grid" x1="668" y1="106" x2="668" y2="286"/>
+
+  <!-- Row 1: Baseline (1.0x) -->
+  <text class="lbl-muted" x="216" y="126" text-anchor="end">Baseline (double / vector)</text>
+  <rect x="228" y="114" width="3" height="16" fill="#D4D4D4"/>
+  <text class="val" x="239" y="126">1.0x · 94.0 ms</text>
+
+  <!-- Row 2: v4f + stream (1T) (12.4x) -->
+  <text class="lbl" x="216" y="156" text-anchor="end">v4f SIMD + streaming (1T)</text>
+  <rect x="228" y="144" width="18.2" height="16" fill="#B5B5B5"/>
+  <text class="val" x="254" y="156">12.4x · 7.59 ms</text>
+
+  <!-- Row 3: 4-wide NEON + bbox (1T) (33.1x) -->
+  <text class="lbl" x="216" y="186" text-anchor="end">4-wide NEON + 2D bbox (1T)</text>
+  <rect x="228" y="174" width="48.5" height="16" fill="#8A8A8A"/>
+  <text class="val" x="284" y="186">33.1x · 2.84 ms</text>
+
+  <!-- Row 4: 8-col FP16 strip (1T) (52.8x) -->
+  <text class="lbl" x="216" y="216" text-anchor="end">8-col FP16 NEON strip (1T)</text>
+  <rect x="228" y="204" width="77.4" height="16" fill="#525252"/>
+  <text class="val" x="313" y="216">52.8x · 1.78 ms</text>
+
+  <!-- Row 5: 4-wide NEON (11T) (185x) -->
+  <text class="lbl" x="216" y="246" text-anchor="end">4-wide NEON + mmap (11T)</text>
+  <rect x="228" y="234" width="271.3" height="16" fill="#404040"/>
+  <text class="val" x="507" y="246">185x · 0.509 ms</text>
+
+  <!-- Row 6: 8-col FP16 strip (11T) (297x) -->
+  <text class="lbl-bold" x="216" y="276" text-anchor="end">8-col FP16 strip + mmap (11T)</text>
+  <rect x="228" y="264" width="435.6" height="16" fill="#111111"/>
+  <text class="val-bold" x="672" y="276">297x · 0.317 ms</text>
+
+  <!-- X axis ticks -->
+  <text class="tick" x="228" y="302" text-anchor="middle">0x</text>
+  <text class="tick" x="374.7" y="302" text-anchor="middle">100x</text>
+  <text class="tick" x="521.3" y="302" text-anchor="middle">200x</text>
+  <text class="tick" x="668" y="302" text-anchor="middle">300x</text>
+
+  <!-- Footer KPI strip -->
+  <line class="rule" x1="36" y1="318" x2="784" y2="318"/>
+
+  <text class="kpi-v" x="36" y="350">297x</text>
+  <text class="kpi-l" x="36" y="366">11-THREAD SPEEDUP</text>
+
+  <text class="kpi-v" x="228" y="350">52.8x</text>
+  <text class="kpi-l" x="228" y="366">SINGLE-THREAD SPEEDUP</text>
+
+  <text class="kpi-v" x="430" y="350">31.6M/s</text>
+  <text class="kpi-l" x="430" y="366">THROUGHPUT (31.7 NS/IMG)</text>
+
+  <text class="kpi-v" x="640" y="350">10,000/10,000</text>
+  <text class="kpi-l" x="640" y="366">BIT-EXACT PARITY</text>
+</svg>

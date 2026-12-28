@@ -5,6 +5,12 @@ Ultra-fast, minimal-RAM C++23 / ARM64 NEON runners for the **Top 5 smallest MNIS
 > **Headline (`#1 SanderGi 88B` on Apple M3 Pro, 10,000 MNIST test images):**
 > **297x faster** (**52.8x** single-threaded) · **11.5x less RAM** · **2.6x smaller binary** · **31.6M images/sec** · **10,000/10,000 exact match**
 
+![Speedup progression for #1 SanderGi 88B](docs/perf-progression.svg)
+
+![Memory footprint and binary size comparison](docs/perf-ram-space.svg)
+
+![Top 5 smallest MNIST classifiers speedup comparison](docs/perf-top5.svg)
+
 ## Performance & Memory (`#1 SanderGi 88B`)
 
 Measured on Apple M3 Pro (11 cores: 5P + 6E) over all 10,000 MNIST test images, comparing the original baseline C++ replication (`replicate.cpp`, `double` + `std::vector`) against the tuned ARM64 NEON runner ([`top5/s88.cpp`](top5/s88.cpp)):

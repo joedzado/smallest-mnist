@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="Top 5 smallest MNIST classifiers speedup comparison">
+  <style>
+    .bg { fill: #FAFAF9; }
+    .border { fill: none; stroke: #E5E5E5; stroke-width: 1; }
+    .rule { stroke: #E5E5E5; stroke-width: 1; }
+    .grid { stroke: #EFEFED; stroke-width: 1; }
+    .eyebrow { font: 600 9.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #737373; letter-spacing: 1.4px; }
+    .title { font: 600 17px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111111; letter-spacing: -0.2px; }
+    .sub { font: 400 11px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #737373; }
+    .hdr { font: 600 9.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #737373; letter-spacing: 0.8px; }
+    .lbl { font: 500 11.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #262626; }
+    .lbl-bold { font: 600 11.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111111; }
+    .meta { font: 400 11px/1 "SF Mono", ui-monospace, Menlo, Consolas, monospace; fill: #737373; }
+    .val { font: 500 11px/1 "SF Mono", ui-monospace, Menlo, Consolas, monospace; fill: #525252; }
+    .val-bold { font: 700 11.5px/1 "SF Mono", ui-monospace, Menlo, Consolas, monospace; fill: #111111; }
+    .tick { font: 400 9.5px/1 "SF Mono", ui-monospace, Menlo, Consolas, monospace; fill: #A3A3A3; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="819" height="329" rx="4"/>
+  <rect class="border" x="0.5" y="0.5" width="819" height="329" rx="4"/>
+
+  <!-- Header -->
+  <text class="eyebrow" x="36" y="34">TOP 5 LEADERBOARD · SPEEDUP VS BASELINE</text>
+  <text class="title" x="36" y="57">All Five Models Accelerated 58x to 297x</text>
+  <text class="sub" x="36" y="75">10,000 MNIST test images on Apple M3 Pro · 50,000/50,000 exact bit-for-bit predictions</text>
+  <line class="rule" x1="36" y1="90" x2="784" y2="90"/>
+
+  <!-- Column headers -->
+  <text class="hdr" x="36" y="112">MODEL</text>
+  <text class="hdr" x="210" y="112" text-anchor="end">SIZE</text>
+  <text class="hdr" x="278" y="112" text-anchor="end">ACCURACY</text>
+  <text class="hdr" x="298" y="112">SPEEDUP VS BASELINE (11 THREADS)</text>
+
+  <!-- Plot area: x=298..658 (width=360, scale 0..300x => 1.20 px/x) -->
+  <line class="grid" x1="298" y1="122" x2="298" y2="282"/>
+  <line class="grid" x1="418" y1="122" x2="418" y2="282"/>
+  <line class="grid" x1="538" y1="122" x2="538" y2="282"/>
+  <line class="grid" x1="658" y1="122" x2="658" y2="282"/>
+
+  <!-- #1 SanderGi 88B: 297x (356.4 px) -->
+  <text class="lbl-bold" x="36" y="146">#1 SanderGi</text>
+  <text class="meta" x="210" y="146" text-anchor="end">88 B</text>
+  <text class="meta" x="278" y="146" text-anchor="end">95.23%</text>
+  <rect x="298" y="134" width="356.4" height="16" fill="#111111"/>
+  <text class="val-bold" x="662" y="146">297x · 0.317 ms</text>
+
+  <!-- #3 SanderGi 126B: 128x (153.6 px) -->
+  <text class="lbl-bold" x="36" y="178">#3 SanderGi</text>
+  <text class="meta" x="210" y="178" text-anchor="end">126 B</text>
+  <text class="meta" x="278" y="178" text-anchor="end">97.21%</text>
+  <rect x="298" y="166" width="153.6" height="16" fill="#333333"/>
+  <text class="val-bold" x="460" y="178">128x · 0.670 ms</text>
+
+  <!-- #2 ke_vgeniy 96B: 83x (99.6 px) -->
+  <text class="lbl" x="36" y="210">#2 ke_vgeniy</text>
+  <text class="meta" x="210" y="210" text-anchor="end">96 B</text>
+  <text class="meta" x="278" y="210" text-anchor="end">95.13%</text>
+  <rect x="298" y="198" width="99.6" height="16" fill="#737373"/>
+  <text class="val" x="406" y="210">83x · 0.81 ms</text>
+
+  <!-- #4 SolsticeEm 128B: 68x (81.6 px) -->
+  <text class="lbl" x="36" y="242">#4 SolsticeEm</text>
+  <text class="meta" x="210" y="242" text-anchor="end">128 B</text>
+  <text class="meta" x="278" y="242" text-anchor="end">97.18%</text>
+  <rect x="298" y="230" width="81.6" height="16" fill="#999999"/>
+  <text class="val" x="388" y="242">68x · 1.27 ms</text>
+
+  <!-- #5 _Wolfino 128B: 58x (69.6 px) -->
+  <text class="lbl" x="36" y="274">#5 _Wolfino</text>
+  <text class="meta" x="210" y="274" text-anchor="end">128 B</text>
+  <text class="meta" x="278" y="274" text-anchor="end">96.66%</text>
+  <rect x="298" y="262" width="69.6" height="16" fill="#B5B5B5"/>
+  <text class="val" x="376" y="274">58x · 1.40 ms</text>
+
+  <!-- X axis ticks -->
+  <text class="tick" x="298" y="298" text-anchor="middle">0x</text>
+  <text class="tick" x="418" y="298" text-anchor="middle">100x</text>
+  <text class="tick" x="538" y="298" text-anchor="middle">200x</text>
+  <text class="tick" x="658" y="298" text-anchor="middle">300x</text>
+
+  <!-- Footnote -->
+  <text class="tick" x="36" y="316">#1 via top5/s88 (FP16 NEON strip) · #3 via top5/fast (4-wide NEON + vqtbl2q) · #2, #4, #5 via top5/replicate (v4f + pread)</text>
+</svg>
