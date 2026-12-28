@@ -22,7 +22,7 @@
 
   <!-- Header -->
   <text class="eyebrow" x="36" y="34">MEMORY &amp; SPACE · #1 SANDERGI 88B</text>
-  <text class="title" x="36" y="57">11.5x Lower Peak RAM, 2.6x Smaller Binary</text>
+  <text class="title" x="36" y="57">11.5x Lower Peak RAM, 3.8x Smaller Binary</text>
   <text class="sub" x="36" y="75">macOS phys_footprint (dirty memory) and stripped arm64 Mach-O size · Links only libSystem.B.dylib</text>
   <line class="rule" x1="36" y1="90" x2="784" y2="90"/>
 
@@ -64,15 +64,15 @@
   <rect x="538" y="140" width="167.1" height="16" fill="#D4D4D4"/>
   <text class="val" x="713" y="152">130 KB</text>
 
-  <!-- top5/s88 50 KB => 64.3 px -->
-  <text class="lbl-bold" x="528" y="182" text-anchor="end">top5/s88</text>
-  <rect x="538" y="170" width="64.3" height="16" fill="#111111"/>
-  <text class="val-bold" x="610" y="182">50 KB · 2.6x</text>
+  <!-- top5/fast 50 KB => 64.3 px -->
+  <text class="lbl" x="528" y="182" text-anchor="end">top5/fast</text>
+  <rect x="538" y="170" width="64.3" height="16" fill="#525252"/>
+  <text class="val" x="610" y="182">50 KB · 2.6x</text>
 
-  <!-- top5/fast 34 KB => 43.7 px -->
-  <text class="lbl" x="528" y="212" text-anchor="end">top5/fast</text>
-  <rect x="538" y="200" width="43.7" height="16" fill="#525252"/>
-  <text class="val" x="589" y="212">34 KB · 3.8x</text>
+  <!-- top5/s88 34 KB => 43.7 px (1-page Mach-O floor) -->
+  <text class="lbl-bold" x="528" y="212" text-anchor="end">top5/s88</text>
+  <rect x="538" y="200" width="43.7" height="16" fill="#111111"/>
+  <text class="val-bold" x="589" y="212">34 KB · 3.8x</text>
 
   <!-- Model weights note -->
   <line class="rule" x1="444" y1="234" x2="784" y2="234"/>

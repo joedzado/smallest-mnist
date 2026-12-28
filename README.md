@@ -3,7 +3,7 @@
 Ultra-fast, minimal-RAM C++23 / ARM64 NEON runners for the **Top 5 smallest MNIST digit classifiers** (≥95% test accuracy, code + embedded weights in 88–128 bytes of Jelly), with exact 50,000/50,000 bit-for-bit prediction parity.
 
 > **Headline (`#1 SanderGi 88B` on Apple M3 Pro, 10,000 MNIST test images):**
-> **297x faster** (**52.8x** single-threaded) · **11.5x less RAM** · **2.6x smaller binary** · **31.6M images/sec** · **10,000/10,000 exact match**
+> **297x faster** (**52.8x** single-threaded) · **11.5x less RAM** · **3.8x smaller binary** · **31.6M images/sec** · **10,000/10,000 exact match**
 
 ![Speedup progression for #1 SanderGi 88B](docs/perf-progression.svg)
 
@@ -20,7 +20,7 @@ Measured on Apple M3 Pro (11 cores: 5P + 6E) over all 10,000 MNIST test images, 
 | **Speed (11 threads)** | 94.0 ms | **0.317 ms** (`31.7 ns/img`) | **297x faster** (31.6M img/s) |
 | **Speed (1 thread)** | 94.0 ms | **1.78 ms** (`178 ns/img`) | **52.8x faster** (5.62M img/s) |
 | **Peak RAM** (`phys_footprint`) | 16.56 MiB | **1.38 MiB** *(macOS floor: 1.14 MiB)* | **11.5x smaller** |
-| **Binary size** (stripped) | 130 KB | **50 KB** *(links only `libSystem`)* | **2.6x smaller** |
+| **Binary size** (stripped) | 130 KB | **34 KB** *(1-page Mach-O, `libSystem` only)* | **3.8x smaller** |
 | **Model size** | 88 B | **88 B** *(stock weights)* | exact 10,000/10,000 match |
 
 ### Top 5 Optimized Runners
@@ -29,7 +29,7 @@ Measured on Apple M3 Pro (11 cores: 5P + 6E) over all 10,000 MNIST test images, 
 | ---: | --- | ---: | ---: | ---: | ---: |
 | 1 | **SanderGi** | **88 B** | 9,523 (95.23%) | 0.96 ms (**98x**) | **0.317 ms (297x)** |
 | 2 | **ke_vgeniy** | 96 B | 9,513 (95.13%) | 0.81 ms (**83x**) | — |
-| 3 | **SanderGi** | 126 B | **9,721 (97.21%)** | 1.26 ms (**68x**) | **0.670 ms (128x)** |
+| 3 | **SanderGi** | 126 B | **9,721 (97.21%)** | 1.26 ms (**68x**) | **0.548 ms (157x)** |
 | 4 | **SolsticeEm73365** | 128 B | 9,718 (97.18%) | 1.27 ms (**68x**) | — |
 | 5 | **_Wolfino** | 128 B | 9,666 (96.66%) | 1.40 ms (**58x**) | — |
 

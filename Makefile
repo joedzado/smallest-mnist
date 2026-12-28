@@ -10,7 +10,7 @@ top5/s88: top5/s88.cpp
 	strip -x $@
 
 top5/fast: top5/fast.cpp
-	$(CXX) $(CXXFLAGS) -o $@ $<
+	$(CXX) $(CXXFLAGS) -nostdlib++ -Wl,-dead_strip -o $@ $<
 	strip -x $@
 
 top5/replicate: top5/replicate.cpp
