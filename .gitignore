@@ -7,5 +7,6 @@ ke_vgeniy_96b.mp4
 
 # Build outputs
 top5/replicate
+top5/fast
 *.o
 .DS_Store
